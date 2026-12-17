@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "UserCloudProfile": {
+      "title": "UserCloudProfile",
+      "description": "Per-user cloud sync profile storing NINJA X MD identity metadata and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owning user" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "User Google account email" },
+        "botName": { "type": "string", "description": "Custom assistant/bot name" },
+        "commandPrefix": { "type": "string", "description": "Preferred command prefix (. or !)" },
+        "preferredModel": { "type": "string", "description": "Preferred Gemini model ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server last-updated timestamp" }
+      },
+      "required": ["userId", "displayName", "email", "botName", "commandPrefix", "preferredModel", "createdAt", "updatedAt"]
+    },
+    "SavedCloudCommand": {
+      "title": "SavedCloudCommand",
+      "description": "A user-bookmarked NINJA X MD command synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owning user" },
+        "commandText": { "type": "string", "description": "Full command text to execute" },
+        "label": { "type": "string", "description": "Short descriptive title" },
+        "category": { "type": "string", "description": "Command category tag" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server last-updated timestamp" }
+      },
+      "required": ["userId", "commandText", "label", "category", "createdAt", "updatedAt"]
+    },
+    "CloudAiNote": {
+      "title": "CloudAiNote",
+      "description": "A Gemini AI response or user note backed up to Cloud Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owning user" },
+        "title": { "type": "string", "description": "Note or prompt title" },
+        "content": { "type": "string", "description": "Markdown or plain-text note body" },
+        "modeId": { "type": "string", "description": "AI mode identifier" },
+        "modelUsed": { "type": "string", "description": "Gemini model used to generate the note" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server last-updated timestamp" }
+      },
+      "required": ["userId", "title", "content", "modeId", "modelUsed", "createdAt", "updatedAt"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserCloudProfile" },
+      "description": "Owner-only cloud profile and preferences document"
+    },
+    "/users/{userId}/saved_commands/{commandId}": {
+      "schema": { "$ref": "#/entities/SavedCloudCommand" },
+      "description": "Owner-only synced command bookmarks"
+    },
+    "/users/{userId}/cloud_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/CloudAiNote" },
+      "description": "Owner-only synced AI responses and cyber notes"
+    }
+  }
+}

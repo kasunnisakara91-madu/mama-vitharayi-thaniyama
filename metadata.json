@@ -1,0 +1,6 @@
+{
+  "name": "NINJA X MD",
+  "description": "Independent cyber-themed AI assistant, command center, media & file toolkit, download manager, and update system powered by Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
