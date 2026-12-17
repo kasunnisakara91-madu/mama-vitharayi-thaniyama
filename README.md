@@ -13,13 +13,17 @@
 
 ## 1. Android Project Installation & Local Build
 
-1. Ensure **JDK 17** and **Android SDK 36** are installed (or use the GitHub Actions workflow without any local setup).
-2. Open the project in Android Studio or run from CLI:
+1. Ensure **JDK 21** and **Android SDK 36** are installed (or use the GitHub Actions workflow without any local setup).
+2. If `debug.keystore` is not present in a fresh clone, restore it first (or it will be matched to the Firebase debug SHA-1):
+   ```bash
+   tr -d '\r\n' < debug.keystore.base64 | base64 --decode > debug.keystore
+   ```
+3. Open the project in Android Studio or run from CLI:
    ```bash
    ./gradlew :app:testDebugUnitTest
    ./gradlew :app:assembleDebug
    ```
-3. Output APK location:
+4. Output APK location:
    `app/build/outputs/apk/debug/app-debug.apk`
 
 ---
